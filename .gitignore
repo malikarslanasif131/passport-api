@@ -1,0 +1,54 @@
+*.log
+.DS_Store
+# .env
+# .env.backup
+# .env.production
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+Homestead.json
+Homestead.yaml
+Thumbs.db
+# ================== Laravel ==================
+/vendor/
+# .env
+.phpunit.result.cache
+/public/hot
+/public/storage
+/storage/*.key
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/storage/logs/*
+/bootstrap/cache/*
+
+# ================== React Frontend ==================
+passport-frontend/node_modules/
+passport-frontend/dist/
+passport-frontend/.env*.local
+passport-frontend/.vite/
+
+# ================== General ==================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+*.sqlite
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
