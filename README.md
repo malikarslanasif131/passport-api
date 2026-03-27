@@ -1,4 +1,3 @@
-```markdown
 # Passport API - Laravel + React.js Authentication Demo
 
 **A complete full-stack demo showcasing secure API authentication using Laravel Passport (OAuth2) + React.js frontend.**
