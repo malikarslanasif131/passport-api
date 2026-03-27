@@ -1,58 +1,199 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+```markdown
+# Passport API - Laravel + React.js Authentication Demo
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**A complete full-stack demo showcasing secure API authentication using Laravel Passport (OAuth2) + React.js frontend.**
 
-## About Laravel
+This project demonstrates how to build a modern SPA (Single Page Application) where the **React frontend** consumes a **Laravel API** protected by **Laravel Passport**. Users can register, login, view their profile (protected route), and logout — all with Bearer token authentication.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📌 What is Laravel Passport and Why Use It?
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Laravel Passport** is an official Laravel package that provides a **complete OAuth2 server implementation** out of the box.
 
-## Learning Laravel
+### Why we use Passport in this project:
+- **Secure token-based authentication** for APIs (no sessions needed)
+- **Password Grant Tokens** — perfect for SPAs like React (simple username/password login)
+- **Automatic token generation, expiry, and revocation**
+- **Built-in protection** for routes using `auth:api` middleware
+- **Scalable** — easily supports mobile apps, third-party clients, or microservices later
+- **No need to write custom JWT/auth logic** from scratch (saves time and reduces security risks)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**In simple words**: Instead of manually creating tokens and handling security, Passport does everything securely and professionally. That's why it's the **standard choice** for Laravel API authentication in production apps.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## ✨ Features
 
-## Agentic Development
+- ✅ User Registration + Login
+- ✅ Protected Profile page (only accessible with valid token)
+- ✅ Logout (revokes the token from database)
+- ✅ Token automatically attached to every request (Axios interceptor)
+- ✅ Global auth state using React Context
+- ✅ Clean, modern dark UI
+- ✅ Fully responsive
+- ✅ CORS configured for frontend-backend communication
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
+## 🖼️ Screenshots
+
+*(Create a `screenshots` folder in the root of your repo and add these images)*
+
+![Login Screen](screenshots/login.png)  
+**Login Page**
+
+![Register Screen](screenshots/register.png)  
+**Register Page**
+
+![Profile Screen](screenshots/profile.png)  
+**Protected Profile Page (after login)**
+
+> **Tip**: Take clean screenshots of your running app (Login, Register, and Profile pages) and replace the links above.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer       | Technology                          |
+|-------------|-------------------------------------|
+| Backend     | Laravel + Laravel Passport + MySQL  |
+| Frontend    | React.js (Vite) + Axios + React Router |
+| Auth        | Laravel Passport (OAuth2 Password Grant) |
+| Styling     | Inline modern dark theme (Tailwind-ready) |
+
+---
+
+## 🚀 Quick Start (Installation)
+
+### 1. Clone the Repository
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/malikarslanasif131/passport-api.git
+cd passport-api
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Backend Setup (Laravel)
+```bash
+# Install PHP dependencies
+composer install
 
-## Contributing
+# Copy environment file
+cp .env.example .env
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Update .env with your database details
+DB_DATABASE=passport_api
+DB_USERNAME=root
+DB_PASSWORD=
 
-## Code of Conduct
+# Run migrations + install Passport
+php artisan migrate
+php artisan passport:install
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Publish CORS config (important for React)
+php artisan config:publish cors
+```
 
-## Security Vulnerabilities
+**Update `config/cors.php`**:
+```php
+'allowed_origins' => ['http://localhost:5173'],
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+**Start Laravel server**:
+```bash
+php artisan serve
+# API Base URL: http://127.0.0.1:8000/api
+```
 
-## License
+### 3. Frontend Setup (React)
+```bash
+cd passport-frontend
+npm install
+npm run dev
+# Frontend runs at: http://localhost:5173
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## 📡 API Endpoints
+
+| Method | Endpoint            | Description                  | Protected |
+|--------|---------------------|------------------------------|-----------|
+| POST   | `/api/register`     | Register new user            | No        |
+| POST   | `/api/login`        | Login & get Bearer token     | No        |
+| GET    | `/api/profile`      | Get authenticated user       | Yes       |
+| POST   | `/api/logout`       | Logout (revoke token)        | Yes       |
+
+**How to test in Postman**:
+- After login, copy the `token` from response
+- Add header: `Authorization: Bearer <token>`
+
+---
+
+## 📁 Project Structure
+
+```
+passport-api/
+├── app/
+│   ├── Http/Controllers/AuthController.php
+│   ├── Models/User.php
+│   └── Providers/AppServiceProvider.php
+├── routes/api.php
+├── config/cors.php
+├── passport-frontend/          ← React app
+│   ├── src/
+│   │   ├── api/auth.js
+│   │   ├── context/AuthContext.jsx
+│   │   ├── pages/ (Login, Register, Profile)
+│   │   └── App.jsx
+│   └── public/
+├── database/migrations/        ← Passport tables
+└── README.md
+```
+
+---
+
+## 🔑 How Authentication Works
+
+1. User logs in → Laravel Passport issues a Bearer token
+2. Token is saved in `localStorage`
+3. Axios interceptor automatically adds `Authorization: Bearer <token>` to every request
+4. Protected routes use `auth:api` middleware
+5. Logout revokes the token from `oauth_access_tokens` table
+
+---
+
+## 🎯 Why This Project is Great for GitHub Demo
+
+- Real-world Laravel + React integration
+- Production-ready auth pattern (Passport)
+- Clean, well-commented code
+- Easy to deploy (Vercel + Laravel Forge / Vapor)
+- Perfect for portfolio / job applications
+
+---
+
+## 🤝 Contributing
+
+Feel free to open issues or pull requests to improve the project!
+
+## 📄 License
+
+MIT License — feel free to use this as a base for your own projects.
+
+---
+
+**Made with ❤️ using Laravel Passport + React.js**
+
+*Star this repo if you found it helpful! ⭐*
+```
+
+**How to use this README:**
+
+1. Copy everything above
+2. Create a new file in your project root: `README.md`
+3. Paste the content
+4. Create a folder named `screenshots` in the root
+5. Take 3 screenshots (Login, Register, Profile) and name them `login.png`, `register.png`, `profile.png`
+6. Push to GitHub → your repo will look professional instantly!
+
+Would you like me to also create a `.gitignore` file or a deployment guide (for Vercel + Laravel)? Just say the word!
